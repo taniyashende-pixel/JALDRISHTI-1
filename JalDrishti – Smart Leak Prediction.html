@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>JalDrishti – Smart Leak Prediction</title>
+<meta name="claude:search" content="JalDrishti is a cute pastel smart water monitoring app that predicts pipe leaks. It shows live flow, pressure and vibration, a leak risk ring with pre-alerts, an Instagram-style stories row and alert feed with likes, and step-by-step leak fix guides. Similar to a water-saving IoT dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f8ff;--card:#fff;--ink:#1b2a4a;--mut:#6b7a99;--sky:#5bc0ff;--mint:#7ee0c3;--peach:#ffc2ad;--lil:#d4c8ff;--ok:#16b898;--warn:#f5a623;--bad:#ff4d63;--line:#e3eefb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1830;--card:#16264a;--ink:#eaf2ff;--mut:#9fb0d4;--line:#223662}}
+:root[data-theme="dark"]{--bg:#0d1830;--card:#16264a;--ink:#eaf2ff;--mut:#9fb0d4;--line:#223662}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-weight:500}
+.app{max-width:520px;margin:0 auto;padding:14px 14px 96px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--sky),var(--mint));display:grid;place-items:center;font-size:22px}
+h1{font-size:21px;margin:0;font-weight:900}h1 small{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.chip{margin-left:auto;padding:6px 12px;border-radius:99px;font-weight:900;font-size:12px;background:var(--mint);color:#06402f}
+.chip.warn{background:var(--warn);color:#3b2600}.chip.bad{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px}
+.st{flex:none;text-align:center;font-size:11px;font-weight:700;background:none;border:0;color:var(--ink);font-family:inherit}
+.st i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;font-style:normal;font-size:26px;margin-bottom:4px;background:var(--card);border:3px solid transparent;background-clip:padding-box;outline:3px solid var(--c);outline-offset:1px}
+.card{background:var(--card);border-radius:24px;padding:16px;margin-bottom:14px;box-shadow:0 6px 20px rgba(91,160,255,.12)}
+.hero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--lil),var(--sky) 60%,var(--mint));color:#10264d}
+.hero h2{margin:0 0 4px;font-size:19px;font-weight:900}.hero p{margin:0;font-size:13px;font-weight:700}
+.ring{position:relative;width:118px;height:118px;flex:none}.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:900}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.tile{border-radius:20px;padding:12px 8px;text-align:center;color:#10264d}
+.tile b{display:block;font-size:20px;font-weight:900}.tile span{font-size:11px;font-weight:800}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button.b{border:0;border-radius:99px;padding:10px 14px;font:900 13px Nunito,sans-serif;cursor:pointer;background:var(--sky);color:#08203f}
+button.b.p{background:var(--peach)}button.b.m{background:var(--mint)}
+h3{margin:0 0 8px;font-size:15px;font-weight:900}.mut{color:var(--mut);font-size:12px;font-weight:700}
+svg.ch{width:100%;height:110px;background:var(--bg);border-radius:14px}
+.post .ph{display:flex;align-items:center;gap:8px;margin-bottom:10px}.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sky)}
+.post small{margin-left:auto;color:var(--mut);font-weight:700}
+.media{height:130px;border-radius:18px;display:grid;place-items:center;font-size:56px;margin-bottom:10px}
+.acts{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.acts button{background:none;border:0;font-size:24px;cursor:pointer;padding:2px 4px;color:var(--ink)}.acts button.on{color:var(--bad)}.acts .sv{margin-left:auto}
+.post p{margin:4px 0 0;font-size:14px}
+.ev{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.ev:last-child{border:0}
+.tag{font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px;color:#fff;white-space:nowrap}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.tabs button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font:800 13px Nunito,sans-serif;cursor:pointer}
+.tabs button.on{background:var(--sky);border-color:var(--sky);color:#08203f}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:14px;font-weight:700}
+label.ck input{width:20px;height:20px;accent-color:var(--ok);flex:none}
+input[type=range]{width:100%;accent-color:var(--sky)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line)}
+nav button{flex:1;max-width:120px;border:0;background:none;color:var(--mut);font:800 11px Nunito,sans-serif;padding:6px;border-radius:14px;cursor:pointer}
+nav button span{display:block;font-size:22px}nav button.on{background:var(--bg);color:var(--ink)}
+.view{display:none}.view.on{display:block}
+#toast{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));max-width:496px;margin:0 auto;padding:12px 16px;border-radius:18px;color:#fff;font-weight:900;font-size:14px;transform:translateY(-140%);transition:.4s;z-index:20}
+#toast.show{transform:none}
+#sv{position:fixed;inset:0;z-index:30;display:none;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 24px;flex-direction:column;color:#10264d}
+#sv.on{display:flex}.bars{display:flex;gap:4px}.bars i{flex:1;height:4px;border-radius:9px;background:rgba(16,38,77,.25);overflow:hidden}.bars i u{display:block;height:100%;width:0;background:#10264d}
+#sv .x{align-self:flex-end;background:none;border:0;font-size:28px;color:#10264d;cursor:pointer}
+#sv .body{margin:auto 0;text-align:center}#sv .body div{font-size:80px}#sv h2{font-size:26px;margin:10px 0}#sv p{font-size:17px;font-weight:700;line-height:1.5;margin:6px 0}
+.row{display:flex;gap:12px;align-items:center}.pav{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;flex:none}.rt{background:var(--ok);color:#fff;padding:2px 8px;border-radius:8px;font-size:12px;font-weight:900}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.pr{font-weight:900;font-size:17px}.price{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.mini{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:3px 11px;font:900 15px Nunito,sans-serif;cursor:pointer}.sum{display:flex;justify-content:space-between;padding:4px 0;font-weight:700}.sum.t{font-size:18px;font-weight:900;border-top:2px dashed var(--line);margin-top:6px;padding-top:8px}select{width:100%;padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:800 14px Nunito,sans-serif}.sel{outline:3px solid var(--sky)}.cp{margin-left:6px;border:0;background:var(--lil);border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer}</style></head><body>
+<div id="toast"></div>
+<div class="app">
+<header><div class="logo">💧</div><h1>JalDrishti<small>Monitor • Detect • Conserve</small></h1><div class="chip" id="chip">Safe</div></header>
+
+<section class="view on" id="v-home">
+<div class="stories" id="stories"></div>
+<div class="card hero"><div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="50" stroke="rgba(255,255,255,.55)" stroke-width="12" fill="none"/><circle id="arc" cx="59" cy="59" r="50" stroke="#10264d" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"/></svg><b id="riskn">0%</b></div>
+<div><h2 id="stt">Sab badhiya hai 😊</h2><p id="eta">Leak risk bahut kam hai.</p></div></div>
+<div class="tiles"><div class="tile" style="background:var(--sky)"><b id="tf">12.5</b><span>Flow L/min</span></div><div class="tile" style="background:var(--mint)"><b id="tp">2.8</b><span>Pressure bar</span></div><div class="tile" style="background:var(--peach)"><b id="tv">Calm</b><span>Vibration</span></div></div>
+<div class="card"><h3>Live trend 📈</h3><svg class="ch" viewBox="0 0 300 100" preserveAspectRatio="none"><polyline id="lf" fill="none" stroke="#3aa8ee" stroke-width="3" stroke-linejoin="round"/><polyline id="lp" fill="none" stroke="#ff8f70" stroke-width="3" stroke-linejoin="round"/></svg><p class="mut">🔵 Flow &nbsp; 🟠 Pressure</p></div>
+<div class="card"><h3>Demo controls 🎮</h3><p class="mut">Sensor data simulated hai. Leak daalke dekho prediction kaise react karta hai.</p><div class="btns"><button class="b p" data-m="slow">🐢 Slow leak</button><button class="b p" data-m="burst">💥 Pipe burst</button><button class="b m" data-m="normal">✅ Repair / Reset</button></div></div>
+<div class="card"><h3>Paani bachaya 🌍 <span class="mut">SDG 6</span></h3><div style="font-size:30px;font-weight:900" id="saved">0 L</div><p class="mut">Jaldi detect hone se jitna paani waste hone se bacha (estimate).</p></div>
+</section>
+
+<section class="view" id="v-feed"><div id="feed"></div></section>
+
+<section class="view" id="v-alerts">
+<div class="card"><h3>Pre-alert sensitivity 🔔</h3><input type="range" id="pre" min="15" max="60" value="35"><p class="mut">Pre-alert at <b id="prev">35</b>% risk. Kam value = jaldi warning.</p></div>
+<div class="card"><h3>Alert history</h3><div id="evs"><p class="mut">Abhi koi alert nahi. 🎉</p></div></div>
+</section>
+
+<section class="view" id="v-fix">
+<div class="card" id="sugg" style="background:var(--lil);color:#10264d;display:none"></div>
+<div class="tabs" id="ftabs"></div>
+<div class="card"><h3 id="fh"></h3><div id="fs"></div></div>
+<div class="card"><h3>Precautions ✔️</h3><div id="pc"></div></div>
+</section>
+</div>
+
+<div id="sv"><div class="bars" id="bars"></div><button class="x" id="sx">✕</button><div class="body" id="sb"></div></div>
+<nav id="nav"><button class="on" data-v="home"><span>🏠</span>Home</button><button data-v="feed"><span>📸</span>Feed</button><button data-v="alerts"><span>🔔</span>Alerts</button><button data-v="fix"><span>🛠️</span>Fix</button><button data-v="svc"><span>🧰</span>Services</button></nav>
+
+<script>
+const $=s=>document.querySelector(s),rnd=a=>(Math.random()-.5)*2*a,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const store={g(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},s(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let S={mode:'normal',f:12.5,p:2.8,vib:false,risk:0,rh:[],fh:[],ph:[],lvl:0,saved:0},preT=.35,likes=store.g('jd_l',{}),saves=store.g('jd_s',{}),events=[];
+const stories=[
+{i:'⚠️',n:'Pre-Alert',c:'#ffb020',bg:'#ffe3a8',t:'Pre-Alert kya hota hai?',l:['Leak banne se PEHLE warning.','Pressure dheere girta hai aur flow badhta hai.','Turant valve check karo, nuksaan ruk sakta hai.']},
+{i:'🛠️',n:'Quick Fix',c:'#5bc0ff',bg:'#c9ebff',t:'Leak mila? 3 kadam',l:['1. Main valve band karo.','2. Leak par waterproof tape ya clamp lagao.','3. Plumber ko photo bhejo.']},
+{i:'🛡️',n:'Precaution',c:'#7ee0c3',bg:'#c8f5e8',t:'Prevention tips',l:['Har 3 mahine joints check karo.','Pressure 4 bar se zyada mat rakho.','Purane pipes samay par badlo.']},
+{i:'🌱',n:'Conserve',c:'#d4c8ff',bg:'#ece6ff',t:'Paani bachao',l:['Ek tapakta nal = 15 L/din waste.','Tanki overflow alarm lagao.','Bachaya paani = bachi zindagi.']},
+{i:'📞',n:'Emergency',c:'#ffc2ad',bg:'#ffe2d6',t:'Burst ho gaya?',l:['Mains valve + bijli band karo.','Gile switchboard ko mat chuo.','Plumber / society helpline ko call karo.']}];
+$('#stories').innerHTML=stories.map((s,k)=>`<button class="st" data-k="${k}" style="--c:${s.c}"><i>${s.i}</i>${s.n}</button>`).join('');
+let sIdx=0,sStep=0,sTimer;
+function showStory(){const s=stories[sIdx],box=$('#sv');box.style.background=s.bg;
+$('#bars').innerHTML=s.l.map((_,k)=>`<i><u style="width:${k<sStep?100:0}%"></u></i>`).join('');
+$('#sb').innerHTML=`<div>${s.i}</div><h2>${s.t}</h2><p>${s.l[sStep]}</p><p class="mut">Tap karke aage badho</p>`;
+clearTimeout(sTimer);sTimer=setTimeout(nextStory,4000)}
+function nextStory(){const s=stories[sIdx];if(++sStep>=s.l.length){sStep=0;sIdx++}if(sIdx>=stories.length)return closeStory();showStory()}
+function closeStory(){clearTimeout(sTimer);$('#sv').classList.remove('on')}
+$('#stories').onclick=e=>{const b=e.target.closest('.st');if(!b)return;sIdx=+b.dataset.k;sStep=0;$('#sv').classList.add('on');showStory()};
+$('#sv').onclick=e=>{if(e.target.id==='sx')closeStory();else nextStory()};
+
+let posts=[
+{id:'t1',ic:'🔧',bg:'#c9ebff',t:'Tapakta nal? Seedha fix',b:'Washer badlo aur thread par PTFE tape lagao. 10 minute ka kaam, mahine ka 450 L bachat!',n:128},
+{id:'t2',ic:'🏠',bg:'#c8f5e8',t:'Ghar ka leak health-check',b:'Sab nal band karo aur meter dekho. Agar meter chal raha hai, kahin hidden leak hai. 🕵️',n:96},
+{id:'t3',ic:'🧊',bg:'#ece6ff',t:'Sardi mein pipe freeze precaution',b:'Bahar ke pipes ko insulation foam se dhako, warna crack aa sakta hai.',n:74}];
+function ago(t){const s=Math.floor((Date.now()-t)/1000);return s<5?'abhi':s<60?s+'s':Math.floor(s/60)+'m'}
+function renderFeed(){$('#feed').innerHTML=posts.map(p=>`<article class="card post"><div class="ph"><span class="av">💧</span><b>JalDrishti</b><small>${p.at?ago(p.at):'tip'}</small></div><div class="media" style="background:${p.bg}">${p.ic}</div><div class="acts"><button class="lk ${likes[p.id]?'on':''}" data-id="${p.id}">${likes[p.id]?'♥':'♡'}</button><b>${p.n+(likes[p.id]?1:0)}</b><button class="sv" data-id="${p.id}">${saves[p.id]?'🔖':'📑'}</button></div><h3>${p.t}</h3><p>${p.b}</p></article>`).join('')}
+$('#feed').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;if(b.classList.contains('lk')){likes[id]=!likes[id];store.s('jd_l',likes)}else{saves[id]=!saves[id];store.s('jd_s',saves)}renderFeed()};
+function addEvent(kind,t,b){const m={pre:['Pre-Alert','#f5a623','⚠️','#ffe3a8'],alert:['LEAK ALERT','#ff4d63','🚨','#ffd0d6'],ok:['Resolved','#16b898','✅','#c8f5e8']}[kind];
+events.unshift({m,t,at:Date.now()});posts.unshift({id:'e'+Date.now(),ic:m[2],bg:m[3],t,b,n:0,at:Date.now()});renderFeed();renderEvs();toast(m[2]+' '+t,m[1])}
+function renderEvs(){if(events.length)$('#evs').innerHTML=events.map(e=>`<div class="ev"><span class="tag" style="background:${e.m[1]}">${e.m[0]}</span><div><b>${e.t}</b><div class="mut">${ago(e.at)} pehle</div></div></div>`).join('')}
+let tt;function toast(t,c){const e=$('#toast');e.textContent=t;e.style.background=c;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),3500)}
+
+const fixes={'Tap / Joint drip':{s:['Main valve band karo','Joint ko saaf aur sukha karo','PTFE tape 3-4 round lapeto','Kas ke tighten karo, valve kholo','10 min tak check karo'],p:['Har 3 mahine joints dekho','Over-tighten mat karo','Quality fittings lo']},
+'Pipe crack':{s:['Valve band, pipe ko drain karo','Crack ke around saaf karo','Repair clamp ya epoxy putty lagao','Cure hone do (30-60 min)','Pressure dheere se wapas do'],p:['Pressure 4 bar se kam rakho','Dhoop/thand se pipe bachao','Purane pipes badlo']},
+'Pipe burst 🚨':{s:['Main valve aur bijli turant band karo','Gile switchboard se door raho','Section isolate karke plumber bulao','Wet area dry karo, photos lo (insurance)','Naya pipe section lagwao'],p:['Emergency numbers sticker lagao','Valve ki jagah sabko batao','Water-hammer arrestor lagao']},
+'Hidden leak':{s:['Sab nal band karo, meter dekho','Meter chale to leak pakka','Dive/dye test se tanki-toilet check karo','Dimp wali deewar par vibration sensor rakho','Professional acoustic detection bulao'],p:['Monthly meter reading note karo','Sensor dashboard daily dekho','Dampness ko ignore mat karo']}};
+const fk=Object.keys(fixes);let curFix=fk[0];
+function renderFix(){$('#ftabs').innerHTML=fk.map(k=>`<button class="${k===curFix?'on':''}" data-k="${k}">${k}</button>`).join('');const f=fixes[curFix];$('#fh').textContent='Step-by-step: '+curFix;
+const c=a=>a.map(x=>`<label class="ck"><input type="checkbox"><span>${x}</span></label>`).join('');$('#fs').innerHTML=c(f.s);$('#pc').innerHTML=c(f.p)}
+$('#ftabs').onclick=e=>{const b=e.target.closest('button');if(b){curFix=b.dataset.k;renderFix()}};
+function suggest(){const s=$('#sugg');if(S.lvl===0){s.style.display='none';return}const k=S.mode==='burst'?'Pipe burst 🚨':'Tap / Joint drip';s.style.display='block';s.innerHTML=`<b>Abhi ke liye suggested:</b> ${k}`;if(S.lvl===2&&curFix!==k&&!suggest.d){suggest.d=1;curFix=k;renderFix()}}
+
+function tick(){const m=S.mode;
+if(m==='normal'){S.f+=(12.5-S.f)*.25+rnd(.3);S.p+=(2.8-S.p)*.25+rnd(.03);S.vib=false}
+else if(m==='slow'){S.p=Math.max(1.8,S.p-.035+rnd(.02));S.f=Math.min(22,S.f+.18+rnd(.2));S.vib=Math.random()<.25}
+else{S.p=Math.max(.5,S.p-.22);S.f=Math.min(30,S.f+2);S.vib=Math.random()<.85}
+const tg=cl(.55*cl((2.8-S.p)/1.2)+.45*cl((S.f-12.5)/10)+(S.vib?.12:0));
+S.risk+=(tg-S.risk)*.35;S.rh.push(S.risk);if(S.rh.length>6)S.rh.shift();
+const sl=(S.rh[S.rh.length-1]-S.rh[0])/Math.max(1,S.rh.length-1);
+S.fh.push(S.f);S.ph.push(S.p);if(S.fh.length>40){S.fh.shift();S.ph.shift()}
+if(S.lvl>0&&S.risk>0.12)S.saved+=S.f*0.03;
+let lv=S.risk>=.7?2:S.risk>=preT?1:0;
+if(lv===0&&S.lvl>0&&S.risk>.15)lv=S.lvl;
+if(lv>S.lvl){lv===2?addEvent('alert','Leak detected! Flow '+S.f.toFixed(1)+' L/min, pressure '+S.p.toFixed(2)+' bar','Turant main valve band karo aur Fix tab ke steps follow karo.'):addEvent('pre','Pre-alert: leak banne ka khatra','Pressure gir raha hai aur flow badh raha hai. Joints aur valves abhi check karo.')}
+if(lv===0&&S.lvl>0)addEvent('ok','Sab normal ho gaya','Pressure aur flow wapas safe range mein hain. Shabaash!');
+S.lvl=lv;draw(sl)}
+function pts(a,mx){return a.map((v,i)=>(i*300/39)+','+(95-cl(v/mx)*88)).join(' ')}
+function draw(sl){const r=Math.round(S.risk*100);$('#riskn').textContent=r+'%';$('#arc').style.strokeDashoffset=314*(1-S.risk);
+$('#tf').textContent=S.f.toFixed(1);$('#tp').textContent=S.p.toFixed(2);$('#tv').textContent=S.vib?'Spike!':'Calm';
+const c=$('#chip'),L=S.lvl;c.className='chip'+(L===2?' bad':L===1?' warn':'');c.textContent=L===2?'LEAK ALERT':L===1?'Pre-Alert':'Safe';
+$('#stt').textContent=L===2?'Leak alert! 😱':L===1?'Dhyan do, leak ban sakta hai 🤔':'Sab badhiya hai 😊';
+const eta=sl>.004&&S.risk<.7?Math.max(1,Math.round((.7-S.risk)/sl)):null;
+$('#eta').textContent=L===2?'Leak confirm. Fix tab dekho.':eta?'Prediction: leak ~'+eta+' sec mein (demo time).':L===1?'Risk badh raha hai, check karo.':'Leak risk bahut kam hai.';
+$('#lf').setAttribute('points',pts(S.fh,32));$('#lp').setAttribute('points',pts(S.ph,4));$('#saved').textContent=S.saved.toFixed(1)+' L';suggest()}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;toast(S.mode==='normal'?'Repair ho gaya 🔧':'Simulation start: '+(S.mode==='slow'?'slow leak':'pipe burst'),'#3a7bd5')});
+$('#pre').oninput=e=>{preT=e.target.value/100;$('#prev').textContent=e.target.value};
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+b.dataset.v));if(b.dataset.v==='feed')renderFeed();window.scrollTo(0,0)};
+const LINK='https://claude.ai/artifact/FGBAxFR7JU6ru6rNpmAMjU';
+const AR={Mumbai:{m:1.25,l:['Andheri West','Bandra East','Powai']},Delhi:{m:1.1,l:['Saket','Dwarka','Rohini']},Bengaluru:{m:1.2,l:['Indiranagar','Koramangala','Whitefield']},Pune:{m:1,l:['Kothrud','Baner','Viman Nagar']},Hyderabad:{m:1.05,l:['Madhapur','Gachibowli','Kukatpally']}};
+const PL=[{n:'Ravi Kumar',e:'🧔',r:4.8,c:512,k:1.2,t:18,v:199,j:250,g:['Leak specialist','24x7'],a:1},{n:'Sunita Plumbing Co.',e:'👩‍🔧',r:4.7,c:341,k:2.0,t:25,v:249,j:300,g:['Pipe burst','Women-led'],a:1},{n:'Aqua Care Services',e:'🧰',r:4.5,c:890,k:3.4,t:40,v:149,j:200,g:['Budget','Taps & joints'],a:1},{n:'Imran Sanitary Works',e:'🔧',r:4.6,c:276,k:1.8,t:0,v:299,j:350,g:['24x7','Hidden leaks'],a:0},{n:'FlowFix Pro',e:'🚐',r:4.9,c:158,k:4.5,t:55,v:399,j:450,g:['Acoustic detection'],a:1},{n:'Mohan and Sons',e:'👨‍🔧',r:4.3,c:1203,k:2.7,t:32,v:129,j:180,g:['Budget','24x7'],a:1}];
+const SH=[{n:'PipeMart Hardware',e:'🏪',k:0.8,o:'Open till 9 PM',t:25,f:30,fa:499,p:1},{n:'Sharma Sanitary Store',e:'🚰',k:1.5,o:'Open till 8 PM',t:45,f:20,fa:399,p:0.97},{n:'AquaTech Electronics',e:'🔌',k:2.4,o:'Open till 10 PM',t:60,f:49,fa:999,p:1.05},{n:'QuickFix Express',e:'⚡',k:3.1,o:'Open 24x7',t:15,f:39,fa:699,p:1.1}];
+const PT=[['PTFE tape (5 pack)','🧻',60],['Pipe repair clamp','🗜️',180],['Brass ball valve','🚰',240],['PVC pipe 1 m + fittings','🔩',400],['YF-S201 flow sensor','🌀',280],['Pressure transducer 0-1.2 MPa','📟',650],['Vibration sensor SW-420','📳',90],['ESP32 DevKit','🧠',550],['SSD1306 OLED','🖥️',320],['Buzzer + LED + resistors','🔔',60],['5V power supply','🔌',250]];
+const FM={'Tap / Joint drip':1,'Pipe crack':1.6,'Pipe burst 🚨':3,'Hidden leak':2.4};
+let ar='Pune',stb='pl',pf={a:0,h:0},ps='p',bk=[],cart={},shp=0,ords=[],use=800,tar=25;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const KIT=[3,4,5,6,7,8,9,10];
+function cst(){const set=KIT.reduce((a,i)=>a+PT[i][2],0),run=56,sv=use*30/1000*tar*0.07,net=sv-run,pb=net>0?set/net:0;
+return `<div class="card"><h3>🧾 Monitoring setup (ek baar)</h3>${KIT.map(i=>`<div class="sum"><span>${PT[i][1]} ${PT[i][0]}</span><span>${inr(PT[i][2])}</span></div>`).join('')}<div class="sum t"><span>Total setup</span><span>${inr(set)}</span></div></div><div class="card"><h3>📆 Monthly kharcha vs bachat</h3><div class="sum"><span>Bijli + sensor maintenance</span><span>${inr(run)}</span></div><div class="sum"><span>Leak se bachat (8% → 1% loss)</span><span>${inr(sv)}</span></div><div class="sum t" style="color:${net>0?'var(--ok)':'var(--bad)'}"><span>Net bachat / mahina</span><span>${inr(net)}</span></div><p class="mut">${net>0?'💡 Setup '+pb.toFixed(1)+' mahine mein wasool. Saal bhar mein '+inr(net*12)+' bachat.':'Is usage par bachat kam hai.'}</p></div>`}
+function svc(){const A=AR[ar],m=A.m,fm=FM[curFix]||1;let h=`<div class="card"><h3>📍 Aapka area</h3><select id="area">${Object.keys(AR).map(a=>`<option ${a===ar?'selected':''}>${a}</option>`).join('')}</select><p class="mut">Demo data: sample plumbers aur shops, asli nahi.</p></div><div class="tabs">${[['pl','👷 Plumbers'],['sh','🛒 Shops'],['ct','💰 Kharcha']].map(([k,l])=>`<button data-st="${k}" class="${k===stb?'on':''}">${l}</button>`).join('')}</div>`;
+if(stb==='pl'){const L=PL.map((p,i)=>({...p,i,est:(p.v+p.j*fm)*m})).filter(p=>(!pf.a||p.a)&&(!pf.h||p.g.includes('24x7'))).sort((a,b)=>ps==='p'?a.est-b.est:ps==='r'?b.r-a.r:ps==='k'?a.k-b.k:(a.t||99)-(b.t||99));
+h+=`<div class="tabs"><button data-pf="a" class="${pf.a?'on':''}">🟢 Available now</button><button data-pf="h" class="${pf.h?'on':''}">🌙 24x7</button></div><select id="ps">${[['p','Sasta pehle'],['r','Top rated'],['k','Nearest'],['t','Fastest']].map(([k,l])=>`<option value="${k}" ${k===ps?'selected':''}>${l}</option>`).join('')}</select><p class="mut">Estimate: ${curFix} ke liye</p>`;
+if(bk.length)h+=`<div class="card" style="background:var(--mint);color:#06402f"><h3>📋 Meri bookings</h3>${bk.map(b=>`<div class="sum"><span>${b.n} • ETA ${b.t} min</span><span>${inr(b.est)}</span></div>`).join('')}</div>`;
+h+=L.map(p=>`<div class="card"><div class="row"><div class="pav" style="background:var(--lil)">${p.e}</div><div style="flex:1"><b>${p.n}</b> <span class="rt">★ ${p.r}</span><div class="mut">${p.c} reviews • ${p.k} km • ${A.l[p.i%3]}</div><div class="mut"><span class="dot" style="background:${p.a?'var(--ok)':'var(--warn)'}"></span>${p.a?'Available • '+p.t+' min mein pahunchega':'Busy • kal subah milega'}</div></div></div><div style="margin-top:8px">${p.g.map(g=>`<span class="tag" style="background:var(--sky);color:#08203f;margin-right:4px">${g}</span>`).join('')}</div><div class="price"><div><div class="pr">~${inr(p.est)}</div><div class="mut">Visit ${inr(p.v*m)} + kaam ${inr(p.j*fm*m)}</div></div><button class="b m" data-bk="${p.i}">${p.a?'Book karo':'Kal ke liye book'}</button></div></div>`).join('')||'<p class="mut">Koi plumber nahi mila.</p>'}
+else if(stb==='sh'){const S=SH[shp],sub=Object.entries(cart).reduce((a,[i,q])=>a+q*PT[i][2]*S.p,0),dl=!sub?0:sub>=S.fa?0:S.f,n=Object.values(cart).reduce((a,b)=>a+b,0);
+h+=SH.map((s,i)=>`<div class="card ${i===shp?'sel':''}"><div class="row"><div class="pav" style="background:var(--peach)">${s.e}</div><div style="flex:1"><b>${s.n}</b><div class="mut">Shop ${10+i*7}, Main Market Road, ${A.l[i%3]}, ${ar}</div><div class="mut">${s.k} km • ${s.o}</div><div class="mut">⚡ ${s.t} min • delivery ${s.f?inr(s.f):'FREE'} • free above ${inr(s.fa)}</div></div></div><button class="b ${i===shp?'m':''}" style="margin-top:8px" data-sh="${i}">${i===shp?'Selected ✓':'Yahan se mangao'}</button></div>`).join('')+`<div class="card"><h3>🔩 Components (${S.n})</h3>${PT.map((p,i)=>`<div class="price" style="margin:0;padding:7px 0"><span>${p[1]} ${p[0]}<div class="mut">${inr(p[2]*S.p)}</div></span><span><button class="mini" data-q="${i}:-1">−</button> <b>${cart[i]||0}</b> <button class="mini" data-q="${i}:1">+</button></span></div>`).join('')}<button class="b p" style="margin-top:8px" data-all="1">Poora monitoring kit add karo</button></div><div class="card"><h3>🛍️ Cart (${n})</h3><div class="sum"><span>Items</span><span>${inr(sub)}</span></div><div class="sum"><span>Delivery</span><span>${sub?(dl?inr(dl):'FREE'):'-'}</span></div><div class="sum t"><span>Total</span><span>${inr(sub+dl)}</span></div><p class="mut">Delivery ~${S.t} min mein</p><button class="b m" data-ord="1">Order place karo</button></div>`+(ords.length?`<div class="card"><h3>📦 Orders</h3>${ords.map(o=>`<div class="sum"><span>${o.s} • ${o.n} items • ETA ${o.t} min</span><span>${inr(o.tot)}</span></div>`).join('')}</div>`:'');}
+else h+=`<div class="card"><h3>🎚️ Apna hisaab</h3><p class="mut">Paani use: <b id="uv">${use}</b> L/din</p><input type="range" id="us" min="200" max="3000" step="50" value="${use}"><p class="mut">Tariff: ₹<b id="tv2">${tar}</b> per 1000 L</p><input type="range" id="ts" min="5" max="80" value="${tar}"></div><div id="cres">${cst()}</div>`;
+$('#svc').innerHTML=h}
+document.querySelector('.app').insertAdjacentHTML('beforeend','<section class="view" id="v-svc"><div id="svc"></div></section>');
+$('#svc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.st)stb=d.st;else if(d.pf)pf[d.pf]^=1;
+else if(d.bk!==undefined){const p=PL[d.bk],m=AR[ar].m,est=(p.v+p.j*(FM[curFix]||1))*m;bk.unshift({n:p.n,t:p.a?p.t:'kal 9 AM',est});toast('Booked ✅ '+p.n+' • '+inr(est),'#16b898')}
+else if(d.sh)shp=+d.sh;
+else if(d.q){const[i,x]=d.q.split(':');cart[i]=Math.max(0,(cart[i]||0)+ +x);if(!cart[i])delete cart[i]}
+else if(d.all)KIT.forEach(i=>cart[i]=1);
+else if(d.ord){const S=SH[shp],ks=Object.keys(cart);if(!ks.length)return toast('Cart khaali hai','#f5a623');const sub=ks.reduce((a,i)=>a+cart[i]*PT[i][2]*S.p,0),dl=sub>=S.fa?0:S.f;ords.unshift({s:S.n,n:ks.reduce((a,i)=>a+cart[i],0),t:S.t,tot:sub+dl});cart={};toast('Order place ho gaya 📦 ETA '+S.t+' min','#16b898')}
+svc()};
+$('#svc').onchange=e=>{if(e.target.id==='area')ar=e.target.value;if(e.target.id==='ps')ps=e.target.value;svc()};
+$('#svc').oninput=e=>{if(e.target.id==='us'){use=+e.target.value;$('#uv').textContent=use}else if(e.target.id==='ts'){tar=+e.target.value;$('#tv2').textContent=tar}else return;$('#cres').innerHTML=cst()};
+document.querySelector('header').insertAdjacentHTML('beforeend','<button class="cp" id="cp" title="Copy link">🔗</button>');
+$('#cp').onclick=()=>{const ok=()=>toast('Link copy ho gaya 🔗','#16b898'),fb=()=>{const t=document.createElement('textarea');t.value=LINK;document.body.appendChild(t);t.select();let r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();r?ok():toast(LINK,'#3a7bd5')};try{navigator.clipboard.writeText(LINK).then(ok,fb)}catch(e){fb()}};
+svc();
+const TR=[['Sab badhiya hai','All good','सब बढ़िया है','सर्व उत्तम आहे'],['Dhyan do, leak ban sakta hai','Heads up, a leak may form','ध्यान दें, लीक बन सकता है','लक्ष द्या, गळती होऊ शकते'],['Leak alert!',,'लीक अलर्ट!','गळती अलर्ट!'],['Leak confirm. Fix tab dekho.','Leak confirmed. See the Fix tab.','लीक पक्का। उपाय टैब देखें।','गळती पक्की. उपाय टॅब पाहा.'],['Risk badh raha hai, check karo.','Risk is rising, please check.','खतरा बढ़ रहा है, जाँचें।','धोका वाढतोय, तपासा.'],['Leak risk bahut kam hai.','Leak risk is very low.','लीक का खतरा बहुत कम है।','गळतीचा धोका खूप कमी आहे.'],['Prediction: leak ~','Prediction: leak in ~','अनुमान: लीक ~','अंदाज: गळती ~'],[' sec mein (demo time).',' sec (demo time).',' सेकंड में (डेमो)।',' सेकंदात (डेमो).'],['Flow L/min',,'प्रवाह L/min'],['Pressure bar',,'दबाव bar','दाब bar'],['Vibration',,'कंपन'],['Calm',,'शांत'],['Spike!',,'झटका!'],['Safe',,'सुरक्षित'],['LEAK ALERT',,'लीक अलर्ट','गळती अलर्ट'],['Pre-Alert',,'प्री-अलर्ट'],['Pre-alert: leak banne ka khatra','Pre-alert: a leak may be forming','प्री-अलर्ट: लीक बनने का खतरा','प्री-अलर्ट: गळतीचा धोका'],['Live trend',,'लाइव ट्रेंड','लाइव्ह ट्रेंड'],['Demo controls',,'डेमो कंट्रोल'],['Sensor data simulated hai. Leak daalke dekho prediction kaise react karta hai.','Sensor data is simulated. Add a leak and watch the prediction react.','सेंसर डेटा सिम्युलेटेड है। लीक डालकर देखें कि अनुमान कैसे बदलता है।','सेन्सर डेटा सिम्युलेटेड आहे. गळती टाकून अंदाज कसा बदलतो ते पाहा.'],['Slow leak',,'धीमी लीक','हळू गळती'],['Pipe burst',,'पाइप फटना','पाइप फुटणे'],['Repair / Reset',,'मरम्मत / रीसेट','दुरुस्ती / रीसेट'],['Paani bachaya','Water saved','पानी बचाया','पाणी वाचवले'],['Jaldi detect hone se jitna paani waste hone se bacha (estimate).','Estimated water saved by detecting early.','जल्दी पहचानने से बचा पानी (अनुमान)।','लवकर ओळखल्याने वाचलेले पाणी (अंदाज).'],['Pre-alert sensitivity',,'प्री-अलर्ट संवेदनशीलता'],['Alert history',,'अलर्ट इतिहास'],['Abhi koi alert nahi.','No alerts yet.','अभी कोई अलर्ट नहीं।','अजून अलर्ट नाही.'],['Kam value = jaldi warning.','Lower value = earlier warning.','कम वैल्यू = जल्दी चेतावनी।','कमी व्हॅल्यू = लवकर इशारा.'],['Sab normal ho gaya','Back to normal','सब सामान्य हो गया','सर्व सामान्य झाले'],[' pehle',' ago',' पहले',' पूर्वी'],['Step-by-step:',,'स्टेप-बाय-स्टेप:'],['Precautions',,'सावधानियाँ','खबरदारी'],['Abhi ke liye suggested:','Suggested for now:','अभी के लिए सुझाव:','आत्ता साठी सुचवलेले:'],['Tap / Joint drip','Tap / joint drip','नल / जोड़ से टपकना','नळ / जोडातून गळती'],['Pipe crack',,'पाइप में दरार','पाइपला तडा'],['Hidden leak',,'छिपी हुई लीक','लपलेली गळती'],['Aapka area','Your area','आपका एरिया','तुमचा एरिया'],['Demo data: sample plumbers aur shops, asli nahi.','Demo data: sample plumbers and shops, not real.','डेमो डेटा: नमूना प्लंबर और दुकानें, असली नहीं।','डेमो डेटा: नमुना प्लंबर व दुकाने, खऱ्या नाहीत.'],['Plumbers',,'प्लंबर'],['Shops',,'दुकानें','दुकाने'],['Kharcha','Costs','खर्च'],['Available now',,'अभी उपलब्ध','आत्ता उपलब्ध'],['Sasta pehle','Cheapest first','सस्ता पहले','स्वस्त आधी'],['Top rated',,'टॉप रेटेड'],['Nearest',,'सबसे पास','सर्वात जवळ'],['Fastest',,'सबसे तेज़','सर्वात जलद'],['Book karo','Book','बुक करें','बुक करा'],['Booked',,'बुक हो गया','बुक झाले'],['Meri bookings','My bookings','मेरी बुकिंग','माझ्या बुकिंग'],['Order place karo','Place order','ऑर्डर करें','ऑर्डर द्या'],['Yahan se mangao','Order from here','यहाँ से मँगाएँ','इथून मागवा'],['Selected',,'चुना हुआ','निवडले'],['Poora monitoring kit add karo','Add full monitoring kit','पूरा मॉनिटरिंग किट जोड़ें','संपूर्ण मॉनिटरिंग किट जोडा'],['Monitoring setup (ek baar)','Monitoring setup (one-time)','मॉनिटरिंग सेटअप (एक बार)','मॉनिटरिंग सेटअप (एकदा)'],['Monthly kharcha vs bachat','Monthly cost vs savings','मासिक खर्च बनाम बचत','मासिक खर्च विरुद्ध बचत'],['Net bachat / mahina','Net savings / month','शुद्ध बचत / माह','निव्वळ बचत / महिना'],['Apna hisaab','Your numbers','आपका हिसाब','तुमचा हिशोब'],['Total setup',,'कुल सेटअप','एकूण सेटअप'],['Total',,'कुल','एकूण'],['Cart',,'कार्ट'],['Delivery',,'डिलीवरी','डिलिव्हरी'],['Home',,'होम'],['Feed',,'फ़ीड','फीड'],['Alerts',,'अलर्ट'],['Fix',,'उपाय'],['Services',,'सेवाएँ','सेवा'],['Monitor • Detect • Conserve',,'निगरानी • पहचान • संरक्षण','निरीक्षण • शोध • संवर्धन']];
+TR.sort((a,b)=>b[0].length-a[0].length);
+let lang=store.g('jd_lang','hg');const wm=new WeakMap();
+function conv(s){if(lang==='hg')return s;for(const e of TR){if(s.includes(e[0])){const v=lang==='en'?(e[1]??e[0]):lang==='hi'?(e[2]??e[1]??e[0]):(e[3]??e[2]??e[1]??e[0]);s=s.split(e[0]).join(v)}}return s}
+function tr(n){const c=n.nodeValue;let o=wm.get(n);if(!o||o.l!==c)o={s:c,l:c};const out=conv(o.s);o.l=out;wm.set(n,o);if(c!==out)n.nodeValue=out}
+function walk(r){if(r.nodeType===3)return tr(r);if(r.nodeType!==1||/^(SCRIPT|STYLE)$/.test(r.tagName))return;const w=document.createTreeWalker(r,4),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(tr)}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true});
+document.querySelector('header').insertAdjacentHTML('beforeend','<select id="lg" title="Language" style="width:auto;padding:6px 8px;font-size:12px;margin-left:6px;border-radius:12px"><option value="hg">Hinglish</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select>');
+$('#lg').value=lang;
+$('#lg').onchange=e=>{lang=e.target.value;store.s('jd_lang',lang);document.documentElement.lang=lang==='hi'?'hi':lang==='mr'?'mr':'en';walk(document.body);tick()};
+if(lang!=='hg')walk(document.body);
+renderFeed();renderFix();setInterval(tick,1000);tick();
+</script></body></html>
